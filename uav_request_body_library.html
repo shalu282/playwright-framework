@@ -1,0 +1,227 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UAV Forecast API — Request Body Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Saira:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070b11; --panel:#10161f; --panel-2:#0c1119; --line:#1d2734;
+    --ink:#dfe7ef; --muted:#7e8da0; --faint:#566476;
+    --amber:#ffb627; --cyan:#46d6e6; --green:#4ade80; --red:#ff5f6d;
+    --violet:#b794f6; --blue:#6aa8ff; --teal:#3fd0c9;
+    --grid:rgba(70,214,230,.05);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(255,182,39,.07), transparent 60%),
+      radial-gradient(900px 500px at -5% 10%, rgba(70,214,230,.06), transparent 55%),
+      linear-gradient(var(--grid) 1px, transparent 1px) 0 0/100% 34px,
+      var(--bg);
+    color:var(--ink); font-family:"Saira",sans-serif; font-size:15px; line-height:1.5;
+    padding:28px 22px 70px;
+  }
+  .wrap{max-width:980px;margin:0 auto}
+  header.hd{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#121a25,#0c1119);padding:22px 24px}
+  .eyebrow{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--amber);margin:0 0 6px}
+  h1{font-family:"Saira Condensed",sans-serif;font-weight:700;font-size:36px;line-height:.95;margin:0;text-transform:uppercase}
+  h1 span{color:var(--cyan)}
+  .sub{color:var(--muted);font-size:13.5px;margin:10px 0 0;max-width:620px}
+  .sub b{color:var(--ink)}
+
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 4px}
+  .filters button{appearance:none;background:var(--panel);border:1px solid var(--line);border-radius:9px;color:var(--muted);
+    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:8px 13px;cursor:pointer}
+  .filters button.on{background:var(--cyan);color:#04222a;border-color:var(--cyan)}
+  .filters button:hover:not(.on){color:var(--ink);border-color:var(--faint)}
+
+  .grouptitle{font-family:"Saira Condensed",sans-serif;font-weight:600;font-size:21px;text-transform:uppercase;letter-spacing:.03em;
+    margin:26px 2px 4px;color:var(--ink);display:flex;align-items:center;gap:10px}
+  .grouptitle .gi{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--amber)}
+
+  .card{border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden;background:var(--panel-2)}
+  .card-hd{display:flex;align-items:center;gap:11px;padding:11px 16px;background:linear-gradient(180deg,#131b26,#0e141d);border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .card-hd .t{font-weight:600;font-size:15px}
+  .stat{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:5px;border:1px solid;font-weight:600}
+  .stat.ok{color:var(--green);border-color:var(--green)55;background:rgba(74,222,128,.1)}
+  .stat.err{color:var(--red);border-color:var(--red)55;background:rgba(255,95,109,.1)}
+  .stat.info{color:var(--blue);border-color:var(--blue)55;background:rgba(106,168,255,.1)}
+  .stat.bill{color:#04222a;border-color:var(--amber);background:var(--amber)}
+  .copy{margin-left:auto;background:transparent;border:1px solid var(--line);border-radius:7px;color:var(--muted);
+    font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;cursor:pointer}
+  .copy:hover{color:var(--cyan);border-color:var(--cyan)}
+  .copy.done{color:var(--green);border-color:var(--green)}
+  pre{margin:0;padding:13px 16px;overflow:auto;font-family:"JetBrains Mono",monospace;font-size:12.5px;line-height:1.6;color:#cdd8e4;background:#080c12}
+  .k{color:var(--cyan)} .s{color:var(--green)} .n{color:var(--amber)} .b{color:var(--violet)}
+  .expect{padding:9px 16px;font-size:12.5px;color:#c3cedb;border-top:1px solid var(--line);display:flex;gap:8px}
+  .expect::before{content:"→";color:var(--faint);font-weight:700}
+  .expect.err-x::before{content:"→";color:var(--red)}
+  code{font-family:"JetBrains Mono",monospace;font-size:11.5px;background:#0a0f16;border:1px solid var(--line);padding:1px 5px;border-radius:4px;color:var(--cyan)}
+  footer{margin-top:28px;color:var(--faint);font-size:12px;text-align:center;font-family:"JetBrains Mono",monospace;letter-spacing:.04em}
+  .hidden{display:none}
+</style>
+
+<div class="wrap">
+  <header class="hd">
+    <p class="eyebrow">QA · Request Body Snippets</p>
+    <h1>Request Body <span>Library</span></h1>
+    <p class="sub">Paste any of these into Postman → <b>Body → raw → JSON</b>, then Send. Each card lists the response to expect. Send them with the free test key (<code>test-…2Kmi</code>) unless marked <span class="stat bill" style="font-size:9px">billable</span>.</p>
+  </header>
+
+  <div class="filters" id="filters">
+    <button data-f="all" class="on">All</button>
+    <button data-f="pos">Positive</button>
+    <button data-f="edge">Edge</button>
+    <button data-f="neg">Negative</button>
+    <button data-f="cost">Cost</button>
+    <button data-f="kp">kp / sats</button>
+  </div>
+
+  <div id="list"></div>
+  <footer>33 bodies · pairs with the test tracker, Postman collection &amp; request/response reference</footer>
+</div>
+
+<script>
+const G = {
+  pos:{name:'Positive / Happy path',gi:'B'},
+  edge:{name:'Wind altitude & edge cases',gi:'D'},
+  neg:{name:'Validation — negative',gi:'C'},
+  cost:{name:'Cost & cost-only',gi:'E'},
+  kp:{name:'kp_source & satellites',gi:'G'},
+};
+
+const ITEMS = [
+  // ---- positive ----
+  {g:'pos',t:'Minimal — defaults applied',stat:'ok',exp:'200. Wind profile has ground (10m) only; all include_* default true; kp_source auto.',
+   j:{lat:37.7749,lon:-122.4194}},
+  {g:'pos',t:'Current conditions only',stat:'ok',exp:'200. current populated, days[0] is today.',
+   j:{lat:37.7749,lon:-122.4194,forecast_hours:0}},
+  {g:'pos',t:'48-hour forecast, 3 altitudes',stat:'ok',exp:'200. days non-empty; wind_profile has 10/100/200 entries.',
+   j:{lat:37.7749,lon:-122.4194,forecast_hours:48,wind_altitudes_m:[10,100,200]}},
+  {g:'pos',t:'Full request — every parameter',stat:'ok',exp:'200. sats includes gps/glonass/galileo/beidou.',
+   j:{lat:37.7749,lon:-122.4194,forecast_hours:48,wind_altitudes_m:[10,100,200],use_realtime_precip:true,include_gps:true,include_glonass:true,include_galileo:true,include_beidou:true,gps_elevation_mask:10,kp_source:"auto"}},
+  {g:'pos',t:'Different location (test-key override)',stat:'info',exp:'200. Sent London, but response lat/lon return Honolulu (~21.3, ~-157.8) with the test key.',
+   j:{lat:51.5074,lon:-0.1278,forecast_hours:0}},
+
+  // ---- edge ----
+  {g:'edge',t:'Lower altitude boundary (10m)',stat:'ok',exp:'200. 10m treated as ground level.',
+   j:{lat:37.7749,lon:-122.4194,wind_altitudes_m:[10]}},
+  {g:'edge',t:'Upper altitude boundary (5000m)',stat:'ok',exp:'200. 5000m is the documented max.',
+   j:{lat:37.7749,lon:-122.4194,wind_altitudes_m:[10,5000]}},
+  {g:'edge',t:'Below minimum (9m)',stat:'err',exp:'4xx. Valid range is 10–5000m.',
+   j:{lat:37.7749,lon:-122.4194,wind_altitudes_m:[9]}},
+  {g:'edge',t:'Above maximum (5001m)',stat:'err',exp:'4xx. Exceeds 5000m.',
+   j:{lat:37.7749,lon:-122.4194,wind_altitudes_m:[10,5001]}},
+  {g:'edge',t:'No ground level (200m only)',stat:'info',exp:'200. wind_profile has no 10m entry — confirms you must add 10 for ground data.',
+   j:{lat:37.7749,lon:-122.4194,wind_altitudes_m:[200]}},
+  {g:'edge',t:'Duplicate altitudes',stat:'info',exp:'Record behaviour: deduped (200) or rejected (4xx).',
+   j:{lat:37.7749,lon:-122.4194,wind_altitudes_m:[10,10,100]}},
+  {g:'edge',t:'Unsorted altitudes',stat:'ok',exp:'200. Response order should be consistent/normalised.',
+   j:{lat:37.7749,lon:-122.4194,wind_altitudes_m:[200,10,100]}},
+  {g:'edge',t:'Empty altitude array',stat:'info',exp:'Record behaviour: defaults to [10] or returns 4xx.',
+   j:{lat:37.7749,lon:-122.4194,wind_altitudes_m:[]}},
+  {g:'edge',t:'Many altitude levels (stress)',stat:'info',exp:'200. Valid response; note cost & latency impact.',
+   j:{lat:37.7749,lon:-122.4194,forecast_hours:360,wind_altitudes_m:[10,100,300,500,800,1000,1500,2000,3000,5000]}},
+  {g:'edge',t:'Float altitude',stat:'err',exp:'4xx. Field is array of integer.',
+   j:{lat:37.7749,lon:-122.4194,wind_altitudes_m:[10.5]}},
+
+  // ---- negative ----
+  {g:'neg',t:'Missing lat',stat:'err',exp:'4xx. lat is required.',
+   j:{lon:-122.4194}},
+  {g:'neg',t:'Missing lon',stat:'err',exp:'4xx. lon is required.',
+   j:{lat:37.7749}},
+  {g:'neg',t:'lat out of range (95)',stat:'err',exp:'4xx. Latitude must be −90…90.',
+   j:{lat:95.0,lon:-122.4194}},
+  {g:'neg',t:'lon out of range (200)',stat:'err',exp:'4xx. Longitude must be −180…180.',
+   j:{lat:37.7749,lon:200.0}},
+  {g:'neg',t:'Non-numeric lat',stat:'err',exp:'4xx. Type error.',
+   j:{lat:"north",lon:-122.4194}},
+  {g:'neg',t:'Negative forecast_hours',stat:'err',exp:'4xx. Hours must be ≥ 0.',
+   j:{lat:37.7749,lon:-122.4194,forecast_hours:-5}},
+  {g:'neg',t:'Non-integer forecast_hours',stat:'err',exp:'4xx. Field is integer.',
+   j:{lat:37.7749,lon:-122.4194,forecast_hours:12.5}},
+  {g:'neg',t:'Unknown extra field',stat:'info',exp:'Record behaviour: ignored (200) or rejected (4xx).',
+   j:{lat:37.7749,lon:-122.4194,foo:"bar"}},
+
+  // ---- cost ----
+  {g:'cost',t:'Cost-only check (no charge)',stat:'ok',exp:'200. cost_only:true, cost present, no current/days, balance untouched.',
+   j:{lat:37.7749,lon:-122.4194,forecast_hours:48,wind_altitudes_m:[10,500],cost_only:true}},
+  {g:'cost',t:'Cost-only — baseline (current + ground)',stat:'bill',exp:'≈ $0.04 per the Example Costs table (run with real key for real pricing).',
+   j:{lat:37.7749,lon:-122.4194,forecast_hours:0,wind_altitudes_m:[10],cost_only:true}},
+  {g:'cost',t:'Cost-only — 7-day, up to 500m',stat:'bill',exp:'≈ $0.10 per table. (7 days = 168 hours.)',
+   j:{lat:37.7749,lon:-122.4194,forecast_hours:168,wind_altitudes_m:[10,500],cost_only:true}},
+  {g:'cost',t:'Cost-only — 15-day, up to 1500m',stat:'bill',exp:'≈ $0.20 per table. (15 days = 360 hours.)',
+   j:{lat:37.7749,lon:-122.4194,forecast_hours:360,wind_altitudes_m:[10,1500],cost_only:true}},
+  {g:'cost',t:'Cost-only — non-key intermediate altitude',stat:'bill',exp:'Compare to the [10,500] baseline; cost may be unchanged (docs note).',
+   j:{lat:37.7749,lon:-122.4194,forecast_hours:0,wind_altitudes_m:[10,300,500],cost_only:true}},
+
+  // ---- kp / sats ----
+  {g:'kp',t:'kp_source = noaa',stat:'ok',exp:'200. kp sourced from NOAA; current.kp numeric.',
+   j:{lat:37.7749,lon:-122.4194,kp_source:"noaa"}},
+  {g:'kp',t:'kp_source = uavforecast (no permission)',stat:'err',exp:'4xx for unprivileged keys — requires special permission.',
+   j:{lat:37.7749,lon:-122.4194,kp_source:"uavforecast"}},
+  {g:'kp',t:'Invalid kp_source',stat:'err',exp:'4xx. Only auto / noaa / uavforecast allowed.',
+   j:{lat:37.7749,lon:-122.4194,kp_source:"made_up"}},
+  {g:'kp',t:'include_gps = false',stat:'ok',exp:'200. current.sats.gps absent; others present.',
+   j:{lat:37.7749,lon:-122.4194,include_gps:false}},
+  {g:'kp',t:'All constellations off',stat:'ok',exp:'200. sats empty or all four blocks absent.',
+   j:{lat:37.7749,lon:-122.4194,include_gps:false,include_glonass:false,include_galileo:false,include_beidou:false}},
+  {g:'kp',t:'High elevation mask (80°)',stat:'ok',exp:'200. Visible count ≤ count at mask 0.',
+   j:{lat:37.7749,lon:-122.4194,gps_elevation_mask:80}},
+];
+
+// pretty-print JSON with color
+function fmt(obj){
+  const raw = JSON.stringify(obj,null,2);
+  return raw
+    .replace(/("(?:[^"\\]|\\.)*")(\s*:)/g,'<span class="k">$1</span>$2')   // keys
+    .replace(/:\s*("(?:[^"\\]|\\.)*")/g,': <span class="s">$1</span>')      // string vals
+    .replace(/:\s*(-?\d+\.?\d*)/g,': <span class="n">$1</span>')            // numbers
+    .replace(/\b(true|false)\b/g,'<span class="b">$1</span>');              // booleans
+}
+
+const list=document.getElementById('list');
+let active='all';
+
+function render(){
+  list.innerHTML='';
+  Object.keys(G).forEach(gk=>{
+    if(active!=='all' && active!==gk) return;
+    const items=ITEMS.filter(i=>i.g===gk);
+    if(!items.length) return;
+    const h=document.createElement('div');
+    h.className='grouptitle';
+    h.innerHTML=`<span class="gi">${G[gk].gi}</span>${G[gk].name}`;
+    list.appendChild(h);
+    items.forEach(it=>{
+      const raw=JSON.stringify(it.j,null,2);
+      const card=document.createElement('div');
+      card.className='card';
+      const statLabel = it.stat==='ok'?'expect 200':it.stat==='err'?'expect 4xx':it.stat==='bill'?'billable':'observe';
+      card.innerHTML=`
+        <div class="card-hd">
+          <span class="t">${it.t}</span>
+          <span class="stat ${it.stat}">${statLabel}</span>
+          <button class="copy">Copy JSON</button>
+        </div>
+        <pre>${fmt(it.j)}</pre>
+        <div class="expect ${it.stat==='err'?'err-x':''}">${it.exp}</div>`;
+      const btn=card.querySelector('.copy');
+      btn.addEventListener('click',async()=>{
+        try{await navigator.clipboard.writeText(raw);btn.textContent='Copied ✓';btn.classList.add('done');
+          setTimeout(()=>{btn.textContent='Copy JSON';btn.classList.remove('done');},1300);}
+        catch(_){btn.textContent='Select & copy';}
+      });
+      list.appendChild(card);
+    });
+  });
+}
+document.getElementById('filters').addEventListener('click',e=>{
+  if(e.target.tagName!=='BUTTON')return;
+  document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('on'));
+  e.target.classList.add('on'); active=e.target.dataset.f; render();
+});
+render();
+</script>

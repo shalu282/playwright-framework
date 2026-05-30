@@ -1,0 +1,39 @@
+TC01)Verify user land to homepage succesfully
+TC02)verfy CTA button is clicable into the main page and it redirects to correct page
+TC03)Verify what we can do for you is redirect to correct page
+TC04)Verify client feedback and rating is showing successfully
+TC05)login Test scenario:pilot portal/Client portal
+Positive Test Scenarios
+Verify login with valid username and valid password
+Verify login with valid email and valid password
+Verify login when pressing Enter key instead of clicking Login button
+Verify login with correct credentials after password reset
+Verify successful redirection to dashboard/home page after login
+🔹 Negative Test Scenarios
+Verify login with invalid username and valid password
+Verify login with valid username and invalid password
+Verify login with both invalid username and password
+Verify login with blank username and password fields
+Verify login with blank username only
+Verify login with blank password only
+Verify error message is displayed for invalid credentials
+🔹 Field Validation Scenarios
+Verify username/email field accepts valid format
+Verify email field validation (e.g., missing @, invalid domain)
+Verify password field is masked (hidden characters)
+Verify password field minimum and maximum length
+Verify special characters handling in username/password
+Verify leading/trailing spaces are trimmed
+🔹 UI/UX Scenarios
+Verify presence of Login button, Forgot Password link, Sign Up link
+Verify alignment and layout of login page elements
+Verify password visibility toggle (show/hide password)
+Verify error messages are clear and user-friendly
+Verify login button is disabled when fields are empty (if applicable)
+🔹 Functional Scenarios
+Verify "Forgot Password" functionality
+Verify "Remember Me" checkbox functionality
+Verify session is created after successful login
+Verify user is logged out after session timeout
+Verify user cannot access dashboard without login
+TC06)

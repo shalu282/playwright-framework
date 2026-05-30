@@ -1,0 +1,6 @@
+TC01 - Verifiy landing page is working as expected and no error throws
+TC02 - Verify all the CTA button is clickable
+TC03-Verify header section is working as expected all the feature , use cases etc landing on correct page
+TC04- Verify footer section is clickable and navigating to correct page
+TC05 - Login and sign up functionality
+
